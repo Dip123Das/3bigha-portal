@@ -297,45 +297,48 @@ export default function CustomerOnboardingClient() {
           />
         </label>
 
-        <details>
-          <summary>Choose official area (LGD)</summary>
-          <GeoSelector value={officialArea}
+        <section aria-label="Your area">
+          <GeoSelector value={officialArea} customerAddress
             disabled={saving} onChange={(selection) => {
               setOfficialArea(selection);
               setStateName(selection.state?.name ?? "");
               setDistrictName(selection.district?.name ?? "");
             }} />
-        </details>
+          {(!officialArea.state || !officialArea.district) && (
+            <details open={Boolean(stateName && !officialArea.state || districtName && !officialArea.district)}>
+              <summary>Can’t find your area? Enter it manually</summary>
+              <div style={twoColumnStyle}>
+                <label style={labelStyle}>
+                  State *
+                  <input
+                    value={stateName}
+                    onChange={(event) => {
+                      setOfficialArea({});
+                      setStateName(event.target.value);
+                      setDistrictName("");
+                    }}
+                    style={inputStyle}
+                  />
+                </label>
 
-        <div style={twoColumnStyle}>
-          <label style={labelStyle}>
-            State *
-            <input
-              value={stateName}
-              onChange={(event) => {
-                setOfficialArea({});
-                setStateName(event.target.value);
-                setDistrictName("");
-              }}
-              style={inputStyle}
-            />
-          </label>
-
-          <label style={labelStyle}>
-            District / City *
-            <input
-              value={districtName}
-              onChange={(event) => {
-                setOfficialArea((area) => ({ state: area.state }));
-                setDistrictName(event.target.value);
-              }}
-              style={inputStyle}
-            />
-          </label>
-        </div>
+                <label style={labelStyle}>
+                  District / City *
+                  <input
+                    value={districtName}
+                    onChange={(event) => {
+                      setOfficialArea({});
+                      setDistrictName(event.target.value);
+                    }}
+                    style={inputStyle}
+                  />
+                </label>
+              </div>
+            </details>
+          )}
+        </section>
 
         <label style={labelStyle}>
-          PIN Code
+          PIN Code (optional)
           <input
             value={pincode}
             onChange={(event) =>
