@@ -44,6 +44,7 @@ export type GeoSelection = {
 };
 
 type GeoSelectorProps = {
+  customerAddress?: boolean;
   value?: GeoSelection;
   onChange: (selection: GeoSelection) => void;
   includeSubdivision?: boolean;
@@ -366,6 +367,7 @@ function SearchableGeoSelect({
 }
 
 export default function GeoSelector({
+  customerAddress = false,
   value,
   onChange,
   includeSubdivision = true,
@@ -471,16 +473,18 @@ export default function GeoSelector({
   return (
     <div className="geoSelectorCard">
       <div className="geoSelectorHead">
-        <strong>📍 Select Location</strong>
+        <strong>{customerAddress ? "Where do you live?" : "📍 Select Location"}</strong>
         <small>
-          Select official LGD rural or urban address hierarchy
+          {customerAddress
+            ? "Choose your state and district, or search by place name. More local details are optional."
+            : "Select official LGD rural or urban address hierarchy"}
         </small>
       </div>
 
       <div className="geoSelectorSmartSearch">
         <SearchableGeoSelect
           type="search"
-          label="Intelligent Location Search"
+          label={customerAddress ? "Search by place name" : "Intelligent Location Search"}
           placeholder="Search village, ward, municipality, town or PIN"
           value={null}
           disabled={disabled}
@@ -535,7 +539,7 @@ export default function GeoSelector({
             }}
             disabled={disabled || !selection.district}
           >
-            🌾 Rural
+            {customerAddress ? "Village / rural area" : "🌾 Rural"}
           </button>
           <button
             type="button"
@@ -546,7 +550,7 @@ export default function GeoSelector({
             }}
             disabled={disabled || !selection.district}
           >
-            🏙 Urban
+            {customerAddress ? "Town / city" : "🏙 Urban"}
           </button>
         </div>
 
@@ -655,7 +659,7 @@ export default function GeoSelector({
       </div>
 
       <div className="geoSelectionPreview">
-        <strong>Official LGD Address</strong>
+        <strong>{customerAddress ? "Selected area" : "Official LGD Address"}</strong>
         <span>{selectedParts.length ? selectedParts.join(" → ") : "No location selected yet"}</span>
       </div>
 
